@@ -1,0 +1,262 @@
+{
+  "categories": [
+    {
+      "id": "pop",
+      "name": "Pop Hits",
+      "icon": "🎵",
+      "color": "from-pink-500 to-purple-600",
+      "songs": [
+        {
+          "id": 1,
+          "title": "Blinding Lights",
+          "artist": "The Weeknd",
+          "youtubeUrl": "https://www.youtube.com/watch?v=4NRXx6U8ABQ",
+          "answer": "Blinding Lights - The Weeknd"
+        },
+        {
+          "id": 2,
+          "title": "Shape of You",
+          "artist": "Ed Sheeran",
+          "youtubeUrl": "https://www.youtube.com/watch?v=JGwWNGJdvx8",
+          "answer": "Shape of You - Ed Sheeran"
+        },
+        {
+          "id": 3,
+          "title": "Watermelon Sugar",
+          "artist": "Harry Styles",
+          "youtubeUrl": "https://www.youtube.com/watch?v=E07s5ZYygMg",
+          "answer": "Watermelon Sugar - Harry Styles"
+        },
+        {
+          "id": 4,
+          "title": "Levitating",
+          "artist": "Dua Lipa",
+          "youtubeUrl": "https://www.youtube.com/watch?v=TUVcZfQe-Kw",
+          "answer": "Levitating - Dua Lipa"
+        },
+        {
+          "id": 5,
+          "title": "Anti-Hero",
+          "artist": "Taylor Swift",
+          "youtubeUrl": "https://www.youtube.com/watch?v=b1kbLWvqugk",
+          "answer": "Anti-Hero - Taylor Swift"
+        }
+      ]
+    },
+    {
+      "id": "rock",
+      "name": "Classic Rock",
+      "icon": "🎸",
+      "color": "from-red-500 to-orange-600",
+      "songs": [
+        {
+          "id": 6,
+          "title": "Bohemian Rhapsody",
+          "artist": "Queen",
+          "youtubeUrl": "https://www.youtube.com/watch?v=fJ9rUzIMcZQ",
+          "answer": "Bohemian Rhapsody - Queen"
+        },
+        {
+          "id": 7,
+          "title": "Hotel California",
+          "artist": "Eagles",
+          "youtubeUrl": "https://www.youtube.com/watch?v=BciS5krYL80",
+          "answer": "Hotel California - Eagles"
+        },
+        {
+          "id": 8,
+          "title": "Sweet Child O' Mine",
+          "artist": "Guns N' Roses",
+          "youtubeUrl": "https://www.youtube.com/watch?v=1w7OgIMMRc4",
+          "answer": "Sweet Child O' Mine - Guns N' Roses"
+        },
+        {
+          "id": 9,
+          "title": "Don't Stop Believin'",
+          "artist": "Journey",
+          "youtubeUrl": "https://www.youtube.com/watch?v=VcjzHMhBtf0",
+          "answer": "Don't Stop Believin' - Journey"
+        },
+        {
+          "id": 10,
+          "title": "Stairway to Heaven",
+          "artist": "Led Zeppelin",
+          "youtubeUrl": "https://www.youtube.com/watch?v=QkF3oxziUI4",
+          "answer": "Stairway to Heaven - Led Zeppelin"
+        }
+      ]
+    },
+    {
+      "id": "80s",
+      "name": "80s Classics",
+      "icon": "🕺",
+      "color": "from-cyan-500 to-blue-600",
+      "songs": [
+        {
+          "id": 11,
+          "title": "Billie Jean",
+          "artist": "Michael Jackson",
+          "youtubeUrl": "https://www.youtube.com/watch?v=Zi_XLOBDo_Y",
+          "answer": "Billie Jean - Michael Jackson"
+        },
+        {
+          "id": 12,
+          "title": "Take On Me",
+          "artist": "a-ha",
+          "youtubeUrl": "https://www.youtube.com/watch?v=djV11Xbc914",
+          "answer": "Take On Me - a-ha"
+        },
+        {
+          "id": 13,
+          "title": "Sweet Dreams",
+          "artist": "Eurythmics",
+          "youtubeUrl": "https://www.youtube.com/watch?v=qeMFqkcPYcg",
+          "answer": "Sweet Dreams - Eurythmics"
+        },
+        {
+          "id": 14,
+          "title": "Girls Just Want to Have Fun",
+          "artist": "Cyndi Lauper",
+          "youtubeUrl": "https://www.youtube.com/watch?v=PIb6AZdTr-A",
+          "answer": "Girls Just Want to Have Fun - Cyndi Lauper"
+        },
+        {
+          "id": 15,
+          "title": "Livin' on a Prayer",
+          "artist": "Bon Jovi",
+          "youtubeUrl": "https://www.youtube.com/watch?v=lDK9QqIzhwk",
+          "answer": "Livin' on a Prayer - Bon Jovi"
+        }
+      ]
+    },
+    {
+      "id": "90s",
+      "name": "90s Hits",
+      "icon": "💿",
+      "color": "from-green-500 to-teal-600",
+      "songs": [
+        {
+          "id": 16,
+          "title": "Smells Like Teen Spirit",
+          "artist": "Nirvana",
+          "youtubeUrl": "https://www.youtube.com/watch?v=hTWKbfoikeg",
+          "answer": "Smells Like Teen Spirit - Nirvana"
+        },
+        {
+          "id": 17,
+          "title": "Wonderwall",
+          "artist": "Oasis",
+          "youtubeUrl": "https://www.youtube.com/watch?v=bx1Bh8ZvH84",
+          "answer": "Wonderwall - Oasis"
+        },
+        {
+          "id": 18,
+          "title": "I Want It That Way",
+          "artist": "Backstreet Boys",
+          "youtubeUrl": "https://www.youtube.com/watch?v=4fndeDfaWCg",
+          "answer": "I Want It That Way - Backstreet Boys"
+        },
+        {
+          "id": 19,
+          "title": "Waterfalls",
+          "artist": "TLC",
+          "youtubeUrl": "https://www.youtube.com/watch?v=8WEtxJ4-sh4",
+          "answer": "Waterfalls - TLC"
+        },
+        {
+          "id": 20,
+          "title": "Creep",
+          "artist": "Radiohead",
+          "youtubeUrl": "https://www.youtube.com/watch?v=XFkzRNyygfk",
+          "answer": "Creep - Radiohead"
+        }
+      ]
+    },
+    {
+      "id": "hip-hop",
+      "name": "Hip-Hop",
+      "icon": "🎤",
+      "color": "from-yellow-500 to-red-600",
+      "songs": [
+        {
+          "id": 21,
+          "title": "Lose Yourself",
+          "artist": "Eminem",
+          "youtubeUrl": "https://www.youtube.com/watch?v=_Yhyp-_hX2s",
+          "answer": "Lose Yourself - Eminem"
+        },
+        {
+          "id": 22,
+          "title": "Juicy",
+          "artist": "The Notorious B.I.G.",
+          "youtubeUrl": "https://www.youtube.com/watch?v=_JZom_gVfuw",
+          "answer": "Juicy - The Notorious B.I.G."
+        },
+        {
+          "id": 23,
+          "title": "California Love",
+          "artist": "2Pac ft. Dr. Dre",
+          "youtubeUrl": "https://www.youtube.com/watch?v=5wBTdfAkqGU",
+          "answer": "California Love - 2Pac ft. Dr. Dre"
+        },
+        {
+          "id": 24,
+          "title": "Hotline Bling",
+          "artist": "Drake",
+          "youtubeUrl": "https://www.youtube.com/watch?v=uxpDa-c-4Mc",
+          "answer": "Hotline Bling - Drake"
+        },
+        {
+          "id": 25,
+          "title": "HUMBLE.",
+          "artist": "Kendrick Lamar",
+          "youtubeUrl": "https://www.youtube.com/watch?v=tvTRZJ-4EyI",
+          "answer": "HUMBLE. - Kendrick Lamar"
+        }
+      ]
+    },
+    {
+      "id": "electronic",
+      "name": "Electronic",
+      "icon": "🎛️",
+      "color": "from-purple-500 to-pink-600",
+      "songs": [
+        {
+          "id": 26,
+          "title": "Levels",
+          "artist": "Avicii",
+          "youtubeUrl": "https://www.youtube.com/watch?v=_ovdm2yX4MA",
+          "answer": "Levels - Avicii"
+        },
+        {
+          "id": 27,
+          "title": "Titanium",
+          "artist": "David Guetta ft. Sia",
+          "youtubeUrl": "https://www.youtube.com/watch?v=JRfuAukYTKg",
+          "answer": "Titanium - David Guetta ft. Sia"
+        },
+        {
+          "id": 28,
+          "title": "Bangarang",
+          "artist": "Skrillex",
+          "youtubeUrl": "https://www.youtube.com/watch?v=YJVmu6yttiw",
+          "answer": "Bangarang - Skrillex"
+        },
+        {
+          "id": 29,
+          "title": "Clarity",
+          "artist": "Zedd ft. Foxes",
+          "youtubeUrl": "https://www.youtube.com/watch?v=IxxstCcJlsc",
+          "answer": "Clarity - Zedd ft. Foxes"
+        },
+        {
+          "id": 30,
+          "title": "Animals",
+          "artist": "Martin Garrix",
+          "youtubeUrl": "https://www.youtube.com/watch?v=gCYcHz2k5x0",
+          "answer": "Animals - Martin Garrix"
+        }
+      ]
+    }
+  ]
+}
