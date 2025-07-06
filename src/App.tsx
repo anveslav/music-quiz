@@ -24,15 +24,32 @@ function App() {
   // Answer states
   const [correctAnswers, setCorrectAnswers] = useState<Set<number>>(new Set());
   const [incorrectAnswers, setIncorrectAnswers] = useState<Set<number>>(new Set());
-  const [isLoaded, setIsLoaded] = useState(false); // Флаг для контроля загрузки
-  const [showGameFinished, setShowGameFinished] = useState(false); // Для модального окна
+  const [isLoaded, setIsLoaded] = useState(false);
+  const [showGameFinished, setShowGameFinished] = useState(false);
+  const [showRules, setShowRules] = useState(false);
   
   const youtubePlayerRef = useRef<any>(null);
   const playbackTimerRef = useRef<NodeJS.Timeout | null>(null);
 
+  // Функция для получения информации о категории текущей песни
+  const getCurrentSongCategory = () => {
+    if (!currentlyPlaying) return null;
+    
+    for (const category of categories) {
+      const songIndex = category.songs.findIndex(s => s.id === currentlyPlaying.id);
+      if (songIndex !== -1) {
+        return {
+          name: category.name,
+          icon: category.icon,
+          number: songIndex + 1
+        };
+      }
+    }
+    return null;
+  };
+
   // Функции для сохранения/загрузки состояния
   const saveGameState = () => {
-    // Сохраняем только после полной загрузки
     if (!isLoaded) return;
     
     const gameState = {
@@ -48,7 +65,7 @@ function App() {
     };
     try {
       localStorage.setItem('musicalQuizState', JSON.stringify(gameState));
-      console.log('Game state saved:', gameState); // Для отладки
+      console.log('Game state saved:', gameState);
     } catch (error) {
       console.error('Error saving game state:', error);
     }
@@ -59,7 +76,7 @@ function App() {
       const savedState = localStorage.getItem('musicalQuizState');
       if (savedState) {
         const gameState = JSON.parse(savedState);
-        console.log('Loading saved state:', gameState); // Для отладки
+        console.log('Loading saved state:', gameState);
         
         setTeam1Name(gameState.team1Name || 'Team 1');
         setTeam2Name(gameState.team2Name || 'Team 2');
@@ -71,10 +88,10 @@ function App() {
         setPlayedSongs(new Set(gameState.playedSongs || []));
         setRevealedAnswers(new Set(gameState.revealedAnswers || []));
       }
-      setIsLoaded(true); // Помечаем как загруженное
+      setIsLoaded(true);
     } catch (error) {
       console.error('Error loading game state:', error);
-      setIsLoaded(true); // В любом случае помечаем как загруженное
+      setIsLoaded(true);
     }
   };
 
@@ -129,7 +146,6 @@ function App() {
       document.body.appendChild(playerDiv);
     }
 
-    // Создаем пустой плеер
     youtubePlayerRef.current = new window.YT.Player('youtube-player', {
       height: '1',
       width: '1',
@@ -153,26 +169,22 @@ function App() {
   }, [isYouTubeAPIReady]);
 
   const getYouTubeVideoId = (url: string): string | null => {
-    // Для embed URLs
     if (url.includes('/embed/')) {
       const embedMatch = url.match(/\/embed\/([^?&]+)/);
       return embedMatch ? embedMatch[1] : null;
     }
     
-    // Для обычных URLs
     const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|&v=)([^#&?]*).*/;
     const match = url.match(regExp);
     return match && match[2].length === 11 ? match[2] : null;
   };
 
   const getStartTime = (url: string): number => {
-    // Для embed URLs проверяем параметр start
     if (url.includes('/embed/')) {
       const startMatch = url.match(/[?&]start=(\d+)/);
       return startMatch ? parseInt(startMatch[1]) : 0;
     }
     
-    // Для обычных URLs поддерживаем форматы: &t=1m30s, &t=90s, &t=90, #t=1m30s
     const timeMatch = url.match(/[&#]t=(\d+)([ms]?)(\d*)([ms]?)/);
     if (!timeMatch) return 0;
     
@@ -194,7 +206,6 @@ function App() {
   };
 
   const getEndTime = (url: string): number => {
-    // Для embed URLs проверяем параметр end
     if (url.includes('/embed/')) {
       const endMatch = url.match(/[?&]end=(\d+)/);
       return endMatch ? parseInt(endMatch[1]) : 0;
@@ -211,7 +222,6 @@ function App() {
       setCurrentTime(prev => {
         const newTime = prev + 1;
         if (newTime >= 30) {
-          // Не закрываем плеер, только останавливаем воспроизведение
           if (youtubePlayerRef.current) {
             youtubePlayerRef.current.pauseVideo();
           }
@@ -238,7 +248,6 @@ function App() {
 
     try {
       if (currentlyPlaying?.id === song.id) {
-        // Переключить play/pause
         if (isPlaying) {
           youtubePlayerRef.current.pauseVideo();
         } else {
@@ -247,7 +256,6 @@ function App() {
         return;
       }
 
-      // Остановить текущее воспроизведение
       if (isPlaying) {
         youtubePlayerRef.current.stopVideo();
         stopPlaybackTimer();
@@ -264,7 +272,6 @@ function App() {
       
       console.log('Playing song:', song.title, 'from', startTime, 'to', endTime);
 
-      // Пересоздаем плеер с новыми параметрами
       if (youtubePlayerRef.current) {
         youtubePlayerRef.current.destroy();
       }
@@ -314,7 +321,6 @@ function App() {
         });
       }
 
-      // Найти индекс песни для определения очков
       let songIndex = 0;
       for (const category of categories) {
         const foundIndex = category.songs.findIndex(s => s.id === song.id);
@@ -326,7 +332,6 @@ function App() {
       const points = getPointValue(songIndex);
       setCurrentSongPoints(points);
       
-      // Обновить состояние
       setCurrentlyPlaying(song);
       setPlayedSongs(prev => new Set([...prev, song.id]));
       setCurrentTime(0);
@@ -347,7 +352,6 @@ function App() {
   };
 
   const handleCorrectAnswer = (songId: number) => {
-    // Найти песню и определить очки
     let points = 0;
     for (const category of categories) {
       const songIndex = category.songs.findIndex(s => s.id === songId);
@@ -363,7 +367,6 @@ function App() {
       setTeam2Score(prev => prev + points);
     }
     
-    // Добавить в правильные ответы
     setCorrectAnswers(prev => new Set([...prev, songId]));
     setIncorrectAnswers(prev => {
       const newSet = new Set(prev);
@@ -371,17 +374,14 @@ function App() {
       return newSet;
     });
     
-    // Переключить команду
     setCurrentTeam(prev => prev === 1 ? 2 : 1);
     
-    // Остановить песню если играет
     if (currentlyPlaying?.id === songId) {
       handleStopSong();
     }
   };
 
   const handleIncorrectAnswer = (songId: number) => {
-    // Добавить в неправильные ответы
     setIncorrectAnswers(prev => new Set([...prev, songId]));
     setCorrectAnswers(prev => {
       const newSet = new Set(prev);
@@ -389,10 +389,8 @@ function App() {
       return newSet;
     });
     
-    // Переключить команду
     setCurrentTeam(prev => prev === 1 ? 2 : 1);
     
-    // Остановить песню если играет
     if (currentlyPlaying?.id === songId) {
       handleStopSong();
     }
@@ -407,18 +405,14 @@ function App() {
   };
 
   const handleResetGame = () => {
-    // Сброс счета команд
     setTeam1Score(0);
     setTeam2Score(0);
     setCurrentTeam(1);
-    
-    // Сброс всех состояний карточек
     setRevealedAnswers(new Set());
     setPlayedSongs(new Set());
     setCorrectAnswers(new Set());
     setIncorrectAnswers(new Set());
     
-    // Остановка текущего воспроизведения
     if (youtubePlayerRef.current && isPlaying) {
       youtubePlayerRef.current.stopVideo();
     }
@@ -427,21 +421,17 @@ function App() {
     setCurrentTime(0);
     setCurrentSongPoints(0);
     stopPlaybackTimer();
-    
-    // Скрыть модальное окно
     setShowGameFinished(false);
     
-    // Очистка сохраненного состояния
     try {
       localStorage.removeItem('musicalQuizState');
-      console.log('Game state cleared'); // Для отладки
+      console.log('Game state cleared');
     } catch (error) {
       console.error('Error clearing saved game state:', error);
     }
   };
 
   const handleFinishGame = () => {
-    // Остановить текущую песню если играет
     if (youtubePlayerRef.current && isPlaying) {
       youtubePlayerRef.current.stopVideo();
     }
@@ -450,7 +440,6 @@ function App() {
     setCurrentTime(0);
     stopPlaybackTimer();
     
-    // Показать модальное окно с результатами
     setShowGameFinished(true);
   };
 
@@ -465,23 +454,20 @@ function App() {
   };
 
   const getPointValue = (index: number) => {
-    if (index < 3) return 100; // Bronze: первые 3 песни
-    if (index < 6) return 200; // Silver: песни 4-6
-    return 300; // Gold: песни 7-9
+    if (index < 3) return 100;
+    if (index < 6) return 200;
+    return 300;
   };
 
   const getButtonStyle = (index: number, isCurrentlyPlayingThis: boolean, isPlayed: boolean, songId: number) => {
-    // Если песня отвечена правильно
     if (correctAnswers.has(songId)) {
       return 'bg-green-600 text-white border-2 border-green-400 opacity-90';
     }
     
-    // Если песня отвечена неправильно
     if (incorrectAnswers.has(songId)) {
       return 'bg-red-600 text-white border-2 border-red-400 opacity-90';
     }
     
-    // Убираем специальную обработку для playing состояний
     if (index < 3) {
       return 'bg-gradient-to-br from-orange-600 via-amber-700 to-orange-800 text-white hover:from-orange-500 hover:via-amber-600 hover:to-orange-700 hover:scale-105 shadow-xl border-2 border-orange-400/60 hover:border-orange-300 transition-all duration-300 font-bold';
     }
@@ -499,7 +485,6 @@ function App() {
     return `${minutes}:${seconds.toString().padStart(2, '0')}`;
   };
 
-  // Cleanup
   useEffect(() => {
     return () => {
       stopPlaybackTimer();
@@ -515,7 +500,7 @@ function App() {
         {/* Header */}
         <div className="text-center mb-2">
           <h1 className="text-xl md:text-2xl font-bold text-white mb-1">
-            Musical Quiz Game
+            MusoQuiz
           </h1>
           <p className="text-gray-400 text-xs">
             Click to play songs in background
@@ -536,6 +521,7 @@ function App() {
 
             {/* Current Team Indicator */}
             <div className="text-center">
+              <div className="text-white text-lg font-bold">VS</div>
               <div className="text-sm text-gray-400 mt-2">
                 Current: <span className={`font-bold ${currentTeam === 1 ? 'text-blue-400' : 'text-red-400'}`}>
                   {currentTeam === 1 ? team1Name : team2Name}
@@ -568,6 +554,12 @@ function App() {
                 className="px-2 py-1 bg-gray-800/50 text-gray-500 rounded text-xs hover:bg-gray-700/50 transition-colors"
               >
                 Switch
+              </button>
+              <button
+                onClick={() => setShowRules(true)}
+                className="px-2 py-1 bg-gray-800/50 text-gray-500 rounded text-xs hover:bg-gray-700/50 transition-colors"
+              >
+                Rules
               </button>
               <button
                 onClick={handleResetGame}
@@ -606,64 +598,74 @@ function App() {
 
         {/* Global Answer Panel */}
         {currentlyPlaying && (
-          <div className="mb-2">
+          <div className="bg-gray-800/50 backdrop-blur-sm rounded-lg p-2 mb-2 border border-gray-600">
             {/* Progress Bar */}
-            <div className="bg-gray-800/50 backdrop-blur-sm rounded-lg p-2 mb-2 border border-gray-600">
-              <div className="flex items-center justify-between mb-1">
-                <div className="flex items-center space-x-2">
-                  <div className={`w-1.5 h-1.5 rounded-full ${isPlaying ? 'bg-green-500 animate-pulse' : 'bg-yellow-500'}`}></div>
-                  <span className="text-gray-400 text-xs">{formatTime(currentTime)} / 0:30</span>
-                  <span className="text-gray-400 text-xs">•</span>
-                  <span className={`text-xs font-bold ${currentTeam === 1 ? 'text-blue-400' : 'text-red-400'}`}>
-                    {currentTeam === 1 ? team1Name : team2Name}
-                  </span>
-                  <span className="text-gray-400 text-xs">•</span>
-                  <span className={`text-xs font-bold ${
-                    currentSongPoints === 100 ? 'text-orange-400' : 
-                    currentSongPoints === 200 ? 'text-slate-300' : 
-                    'text-yellow-400'
-                  }`}>
-                    {currentSongPoints} pts
-                  </span>
-                </div>
-                <button
-                  onClick={handleStopSong}
-                  className="p-1 text-red-400 hover:text-red-300 transition-colors rounded hover:bg-gray-700"
-                  title="Stop"
-                >
-                  <Square className="w-2 h-2" />
-                </button>
+            <div className="flex items-center justify-between mb-1">
+              <div className="flex items-center space-x-2">
+                <div className={`w-1.5 h-1.5 rounded-full ${isPlaying ? 'bg-green-500 animate-pulse' : 'bg-yellow-500'}`}></div>
+                <span className="text-gray-400 text-xs">{formatTime(currentTime)} / 0:30</span>
+                <span className="text-gray-400 text-xs">•</span>
+                <span className="text-xs font-bold text-gray-300">
+                  {currentTeam === 1 ? team1Name : team2Name}
+                </span>
+                <span className="text-gray-400 text-xs">•</span>
+                <span className={`text-xs font-bold ${
+                  currentSongPoints === 100 ? 'text-orange-400' : 
+                  currentSongPoints === 200 ? 'text-slate-300' : 
+                  'text-yellow-400'
+                }`}>
+                  {currentSongPoints} pts
+                </span>
+                {(() => {
+                  const categoryInfo = getCurrentSongCategory();
+                  return categoryInfo ? (
+                    <>
+                      <span className="text-gray-400 text-xs">•</span>
+                      <span className="text-xs text-gray-300">
+                        {categoryInfo.icon} {categoryInfo.name} #{categoryInfo.number}
+                      </span>
+                    </>
+                  ) : null;
+                })()}
               </div>
-              <div className="w-full bg-gray-700 rounded-full h-1">
-                <div
-                  className="bg-gradient-to-r from-purple-500 to-pink-500 h-1 rounded-full transition-all duration-300"
-                  style={{ width: `${(currentTime / 30) * 100}%` }}
-                />
-              </div>
+              <button
+                onClick={handleStopSong}
+                className="p-1 text-red-400 hover:text-red-300 transition-colors rounded hover:bg-gray-700"
+                title="Stop"
+              >
+                <Square className="w-2 h-2" />
+              </button>
+            </div>
+            
+            {/* Progress Bar */}
+            <div className="w-full bg-gray-700 rounded-full h-1 mb-2">
+              <div
+                className="bg-gradient-to-r from-purple-500 to-pink-500 h-1 rounded-full transition-all duration-300"
+                style={{ width: `${(currentTime / 30) * 100}%` }}
+              />
             </div>
 
             {/* Show Answer Button */}
             {!revealedAnswers.has(currentlyPlaying.id) && !correctAnswers.has(currentlyPlaying.id) && !incorrectAnswers.has(currentlyPlaying.id) && (
               <button
                 onClick={() => handleRevealAnswer(currentlyPlaying.id)}
-                className="w-full p-2 rounded-lg text-xs font-medium transition-all duration-300 mb-2 bg-gray-700/80 text-gray-300 hover:bg-gray-600/80 border border-gray-600/50"
+                className="w-full p-2 rounded-lg text-xs font-medium transition-all duration-300 bg-gray-700/80 text-gray-300 hover:bg-gray-600/80 border border-gray-600/50"
               >
                 <div className="flex items-center justify-center space-x-2">
                   <Eye className="w-3 h-3" />
-                  <span>Show Answer</span>
-                </div>
+             </div>
               </button>
             )}
 
             {/* Answer Display with Correct/Incorrect buttons */}
             {revealedAnswers.has(currentlyPlaying.id) && !correctAnswers.has(currentlyPlaying.id) && !incorrectAnswers.has(currentlyPlaying.id) && (
-              <div className="rounded-lg p-3 text-center space-y-2 border mb-2 bg-gray-700/30 border-gray-600/50">
+              <div className="text-center space-y-2 mt-2">
                 <div>
                   <p className="font-bold text-sm leading-tight text-gray-200">
-                    {currentlyPlaying.title}
+                    {currentlyPlaying.artist}
                   </p>
                   <p className="text-xs text-gray-400">
-                    {currentlyPlaying.artist}
+                    {currentlyPlaying.title}
                   </p>
                 </div>
                 <div className="flex space-x-2">
@@ -682,6 +684,90 @@ function App() {
                 </div>
               </div>
             )}
+          </div>
+        )}
+
+        {/* Rules Modal */}
+        {showRules && (
+          <div className="fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center z-50">
+            <div className="bg-gradient-to-br from-gray-800 to-gray-900 rounded-2xl p-6 max-w-lg w-full mx-4 border-2 border-gray-600/50 shadow-2xl max-h-[90vh] overflow-y-auto">
+              <div className="space-y-4">
+                {/* Header */}
+                <div className="text-center border-b border-gray-600 pb-4">
+                  <div className="text-3xl mb-2">📋</div>
+                  <h2 className="text-2xl font-bold text-white">Game Rules</h2>
+                </div>
+                
+                {/* Rules Content */}
+                <div className="space-y-4 text-sm text-gray-300">
+                  
+                  {/* Point System */}
+                  <div>
+                    <h3 className="text-lg font-bold text-white mb-2">🏆 Point System</h3>
+                    <div className="space-y-2">
+                      <div className="flex items-center space-x-3">
+                        <div className="w-4 h-4 bg-gradient-to-br from-orange-600 via-amber-700 to-orange-800 rounded border border-orange-400/60"></div>
+                        <span><strong className="text-orange-400">Bronze</strong> (Songs 1-3): <strong>100 points</strong></span>
+                      </div>
+                      <div className="flex items-center space-x-3">
+                        <div className="w-4 h-4 bg-gradient-to-br from-slate-400 via-gray-300 to-slate-500 rounded border border-slate-300/80"></div>
+                        <span><strong className="text-slate-300">Silver</strong> (Songs 4-6): <strong>200 points</strong></span>
+                      </div>
+                      <div className="flex items-center space-x-3">
+                        <div className="w-4 h-4 bg-gradient-to-br from-yellow-400 via-yellow-500 to-amber-600 rounded border border-yellow-300/80"></div>
+                        <span><strong className="text-yellow-400">Gold</strong> (Songs 7-9): <strong>300 points</strong></span>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Scoring Rules */}
+                  <div>
+                    <h3 className="text-lg font-bold text-white mb-2">📊 Scoring Rules</h3>
+                    <ul className="space-y-1 ml-4">
+                      <li>• Points are awarded only for <strong className="text-green-400">correct answers</strong></li>
+                      <li>• Each team gets <strong className="text-yellow-400">only one attempt</strong> per song</li>
+                      <li>• If Team A answers incorrectly, Team B can try to guess</li>
+                      <li>• However, <strong className="text-red-400">no points are awarded</strong> to Team B for guessing after Team A's incorrect answer</li>
+                      <li>• Turn alternates between teams regardless of answer correctness</li>
+                    </ul>
+                  </div>
+
+                  {/* Game Flow */}
+                  <div>
+                    <h3 className="text-lg font-bold text-white mb-2">🔄 Game Flow</h3>
+                    <ol className="space-y-1 ml-4">
+                      <li>1. Current team selects and plays a song</li>
+                      <li>2. Team discusses and makes their guess</li>
+                      <li>3. Host reveals the answer</li>
+                      <li>4. Host marks the answer as correct or incorrect</li>
+                      <li>5. Points are awarded if correct</li>
+                      <li>6. Turn switches to the other team</li>
+                    </ol>
+                  </div>
+
+                  {/* Winning */}
+                  <div>
+                    <h3 className="text-lg font-bold text-white mb-2">🥇 Winning</h3>
+                    <ul className="space-y-1 ml-4">
+                      <li>• Play until all desired songs are completed</li>
+                      <li>• Click "Finish Game" to see final results</li>
+                      <li>• Team with the <strong className="text-green-400">highest score wins!</strong></li>
+                    </ul>
+                  </div>
+
+                </div>
+                
+                {/* Close Button */}
+                <div className="text-center pt-4 border-t border-gray-600">
+                  <button
+                    onClick={() => setShowRules(false)}
+                    className="px-6 py-2 bg-blue-600 hover:bg-blue-500 text-white rounded-lg transition-colors font-bold"
+                  >
+                    Got it!
+                  </button>
+                </div>
+              </div>
+            </div>
           </div>
         )}
 
@@ -775,7 +861,7 @@ function App() {
                       <button
                         onClick={() => handlePlaySong(song)}
                         disabled={!isYouTubeAPIReady || isCorrect || isIncorrect}
-                        className={`w-full p-2 rounded-lg text-xs transition-all duration-300 ${
+                        className={`w-full p-2 rounded-lg text-xs transition-all duration-300 h-20 flex items-center justify-center ${
                           !isYouTubeAPIReady 
                             ? 'bg-gray-600 text-gray-400 cursor-not-allowed' 
                             : getButtonStyle(index, isCurrentlyPlayingThis, isPlayed, song.id)
@@ -786,16 +872,16 @@ function App() {
                             <div className="text-center">
                               <div className="text-base mb-1">✓</div>
                               <div className="text-xs">
-                                <div className="font-semibold leading-tight">{song.title}</div>
-                                <div className="opacity-80">{song.artist}</div>
+                                <div className="font-semibold leading-tight">{song.artist}</div>
+                                <div className="opacity-80">{song.title}</div>
                               </div>
                             </div>
                           ) : isIncorrect ? (
                             <div className="text-center">
                               <div className="text-base mb-1">✗</div>
                               <div className="text-xs">
-                                <div className="font-semibold leading-tight">{song.title}</div>
-                                <div className="opacity-80">{song.artist}</div>
+                                <div className="font-semibold leading-tight">{song.artist}</div>
+                                <div className="opacity-80">{song.title}</div>
                               </div>
                             </div>
                           ) : isCurrentlyPlayingThis ? (
