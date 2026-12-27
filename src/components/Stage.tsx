@@ -150,9 +150,9 @@ function StagePanel({ song, status, error, revealed, teamName, team, ...on }: St
         {revealed && (
           <div className="mb-8">
             <h2 className="line-clamp-3 break-words font-display text-4xl font-extrabold leading-tight">
-              {song.title}
+              {song.artist}
             </h2>
-            <p className="mt-3 text-2xl text-mist">{song.artist}</p>
+            <p className="mt-3 text-2xl text-mist">{song.title}</p>
           </div>
         )}
 

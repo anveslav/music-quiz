@@ -32,8 +32,8 @@ function JudgedTile({ song, turn, teamName }: { song: BoardSong; turn: Turn; tea
         <Icon className="h-3.5 w-3.5" aria-label={`${teamName}: ${label}`} />
       </span>
       <span className="min-w-0 text-sm leading-tight">
-        <span className="block truncate font-bold">{song.title}</span>
-        <span className="block truncate text-mist">{song.artist}</span>
+        <span className="block truncate font-bold">{song.artist}</span>
+        <span className="block truncate text-mist">{song.title}</span>
       </span>
     </div>
   );
