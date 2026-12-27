@@ -5,14 +5,15 @@ import { LEVEL_BG } from './theme';
 const STEPS = [
   'The team whose turn it is picks a song.',
   'The clip plays. Replay it as often as the host allows.',
-  'The team gives one answer, then the host reveals the song.',
-  'The host marks it. Points are awarded only for a correct answer.',
+  'The team gets one try, then the host reveals the answer.',
+  'The host marks it. Only a correct answer earns points.',
   'The turn passes to the other team either way.',
 ];
 
 export function RulesDialog({ onClose }: { onClose: () => void }) {
   return (
     <Dialog title="How to play" onClose={onClose}>
+      <p className="mb-5 text-lg font-bold">Your goal: guess the artist, not the song title.</p>
       <ol className="list-decimal space-y-2 pl-5 marker:font-bold marker:text-mist">
         {STEPS.map((step) => (
           <li key={step} className="pl-1">{step}</li>
@@ -26,6 +27,9 @@ export function RulesDialog({ onClose }: { onClose: () => void }) {
           </div>
         ))}
       </div>
+      <p className="mb-3">
+        The difficulty levels are purely subjective. Complaints are accepted, but not considered.
+      </p>
       <p className="mb-7 text-mist">
         Before the reveal, the other team may guess too, but only for fun: it earns no points.
         A song that will not play can be skipped without losing the turn.

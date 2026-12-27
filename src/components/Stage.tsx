@@ -15,6 +15,8 @@ interface StageProps {
   elapsed: number;
   error: string;
   revealed: boolean;
+  /** Follows the team name until the answer is revealed. */
+  question: string;
   teamName: string;
   team: TeamIndex;
   onPause: () => void;
@@ -91,7 +93,7 @@ export function Stage({ song, spark, playerContainerRef, ...props }: StageProps)
 
 type StagePanelProps = Omit<StageProps, 'song' | 'spark' | 'playerContainerRef'> & { song: BoardSong };
 
-function StagePanel({ song, status, error, revealed, teamName, team, ...on }: StagePanelProps) {
+function StagePanel({ song, status, error, revealed, question, teamName, team, ...on }: StagePanelProps) {
   let playback: ReactNode;
   if (status === 'loading') {
     playback = (
@@ -143,7 +145,7 @@ function StagePanel({ song, status, error, revealed, teamName, team, ...on }: St
 
         {status !== 'error' && !revealed && (
           <h2 className="mb-8 font-display text-4xl font-extrabold leading-tight">
-            <span className={`break-words ${TEAM_TEXT[team]}`}>{teamName}</span>, what's this song?
+            <span className={`break-words ${TEAM_TEXT[team]}`}>{teamName}</span>, {question}
           </h2>
         )}
 

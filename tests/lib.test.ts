@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { buildCatalog, catalogFingerprint } from '../src/lib/catalog.ts';
 import { gameReducer, getScores, newGame, type GameAction } from '../src/lib/game.ts';
+import { createDeck, QUESTIONS } from '../src/lib/questions.ts';
 import { parseSavedGame } from '../src/lib/storage.ts';
 import { parseClip, parseTime } from '../src/lib/youtube.ts';
 
@@ -96,4 +97,15 @@ test('saved game is restored only for the same songs', () => {
   for (const bad of [null, '{', 'null', '{"game":null}', JSON.stringify({ fingerprint: print, game: { turns: [null] } })]) {
     assert.deepEqual(parseSavedGame(bad, print), newGame(), String(bad));
   }
+});
+
+test('questions are unique and none repeats until all have been shown', () => {
+  assert.equal(new Set(QUESTIONS).size, QUESTIONS.length);
+  const draw = createDeck(QUESTIONS);
+  const drawn = Array.from({ length: QUESTIONS.length * 3 }, draw);
+  for (let i = 0; i < 3; i++) {
+    const round = drawn.slice(i * QUESTIONS.length, (i + 1) * QUESTIONS.length);
+    assert.equal(new Set(round).size, QUESTIONS.length);
+  }
+  assert.ok(drawn.every((question, i) => question !== drawn[i - 1]));
 });

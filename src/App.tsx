@@ -11,7 +11,10 @@ import { nextSpark } from './festive/sparks';
 import { useFestive } from './festive/useFestive';
 import { useClipPlayer } from './hooks/useClipPlayer';
 import { useGame } from './hooks/useGame';
+import { createDeck, QUESTIONS } from './lib/questions';
 import type { BoardSong, Outcome } from './types';
+
+const drawQuestion = createDeck(QUESTIONS);
 
 type OpenDialog = 'rules' | 'teams' | 'reset' | 'results' | null;
 
@@ -20,6 +23,7 @@ export default function App() {
   const player = useClipPlayer();
   const { festive, toggleFestive } = useFestive();
   const [song, setSong] = useState<BoardSong | null>(null);
+  const [question, setQuestion] = useState('');
   const [spark, setSpark] = useState<string | null>(null);
   const [dialog, setDialog] = useState<OpenDialog>(null);
   const closeDialog = () => setDialog(null);
@@ -29,6 +33,7 @@ export default function App() {
 
   const openSong = (picked: BoardSong) => {
     setSong(picked);
+    setQuestion(drawQuestion());
     setSpark(nextSpark(spark));
     dispatch({ type: 'play', songKey: picked.key });
     player.load(picked.clip);
@@ -120,6 +125,7 @@ export default function App() {
         </div>
         <Stage
           song={song}
+          question={question}
           spark={festive ? spark : null}
           playerContainerRef={player.containerRef}
           status={player.status}
