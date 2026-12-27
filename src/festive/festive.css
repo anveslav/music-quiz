@@ -1,0 +1,94 @@
+/* Holiday theme. Everything here is scoped to html.festive, see useFestive.ts. */
+.festive {
+  --night: #0a2a1c;
+  --panel: #123d2a;
+  --raised: #1c5239;
+  --edge: #2a6b4c;
+  --mist: #a9c7b4;
+  --ink: #04150d;
+  --team1: #ff6259;
+}
+
+/* Room for the lights. */
+.festive .app-shell {
+  padding-top: 3rem;
+}
+
+/* Snow lying on the top edge of a panel. */
+.festive .snow-cap {
+  position: relative;
+}
+.festive .snow-cap::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  top: -7px;
+  left: 10px;
+  right: 10px;
+  height: 22px;
+  border-radius: 8px 8px 0 0;
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='22'%3E%3Cpath d='M0 0H260V9C248 9 246 14 236 14S222 9 210 9S194 20 182 20S168 10 154 10S138 15 126 15S112 9 98 9S82 18 70 18S56 10 42 10S28 13 18 13S8 9 0 9Z' fill='%23fffaf0'/%3E%3C/svg%3E")
+    repeat-x;
+}
+
+.festive-bulb {
+  animation: festive-twinkle 2.4s ease-in-out infinite;
+}
+@keyframes festive-twinkle {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.festive-flake {
+  position: absolute;
+  top: -10px;
+  border-radius: 9999px;
+  background: #fffaf0;
+  opacity: 0.75;
+  animation: festive-fall linear infinite;
+}
+@keyframes festive-fall {
+  to {
+    transform: translate(var(--drift), 105vh);
+  }
+}
+
+/* cqh units tie the flight path to the size of the record. */
+.festive-sparks {
+  container-type: size;
+}
+.festive-spark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  line-height: 1;
+  animation: festive-spark 3.3s ease-out infinite backwards;
+}
+@keyframes festive-spark {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(var(--angle)) translateY(-36cqh)
+      rotate(calc(-1 * var(--angle))) scale(0.3);
+  }
+  20%,
+  60% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(var(--angle)) translateY(-78cqh)
+      rotate(calc(var(--turn) - var(--angle))) scale(1.1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .festive-bulb {
+    animation: none;
+  }
+  .festive-flake,
+  .festive-spark {
+    display: none;
+  }
+}

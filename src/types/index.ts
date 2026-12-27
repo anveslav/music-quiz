@@ -1,32 +1,55 @@
+/** Shape of src/data/songs.json. */
 export interface Song {
-  id: number;
+  id: number | string;
   title: string;
   artist: string;
   youtubeUrl: string;
-  answer: string;
 }
 
 export interface Category {
   id: string;
   name: string;
   icon: string;
-  color: string;
   songs: Song[];
 }
 
-export interface QuizData {
-  categories: Category[];
+export interface Clip {
+  videoId: string;
+  /** Seconds from the beginning of the video. */
+  start: number;
+  /** Clip length in seconds. */
+  duration: number;
 }
 
-export interface QuizState {
-  currentCategory: Category | null;
-  currentSong: Song | null;
-  score: number;
-  questionsAnswered: number;
-  gameMode: 'categories' | 'playing' | 'quiz' | 'results';
-  quizSongs: Song[];
-  currentQuestionIndex: number;
-  userAnswer: string;
-  showAnswer: boolean;
-  timeLeft: number;
+export type Level = 'bronze' | 'silver' | 'gold';
+
+/** A song placed on the board. */
+export interface BoardSong {
+  /** Position-based, so it stays unique even if ids in songs.json repeat. */
+  key: string;
+  number: number;
+  points: number;
+  level: Level;
+  title: string;
+  artist: string;
+  categoryName: string;
+  categoryIcon: string;
+  /** null when the link in songs.json can't be parsed. */
+  clip: Clip | null;
+}
+
+export interface BoardCategory {
+  id: string;
+  name: string;
+  icon: string;
+  songs: BoardSong[];
+}
+
+export type TeamIndex = 0 | 1;
+export type Outcome = 'correct' | 'incorrect' | 'skipped';
+
+export interface Turn {
+  songKey: string;
+  team: TeamIndex;
+  outcome: Outcome;
 }

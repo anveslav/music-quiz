@@ -1,3 +1,72 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  :root {
+    --night: #0b2427;
+    --panel: #12363a;
+    --raised: #1b484d;
+    --edge: #2a5c60;
+    --cream: #f7f0df;
+    --mist: #a3bfbf;
+    --ink: #07191b;
+    --team1: #ff6b7d;
+    --team2: #62c6ff;
+    --bronze: #d98a55;
+    --silver: #c3d0d1;
+    --gold: #f4c542;
+  }
+
+  body {
+    @apply bg-night font-sans text-cream antialiased;
+  }
+
+  :focus-visible {
+    @apply outline outline-[3px] outline-offset-2 outline-cream;
+  }
+
+  dialog::backdrop {
+    background: rgb(7 25 27 / 0.8);
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full px-6 py-3 font-bold transition-colors disabled:cursor-not-allowed disabled:opacity-40;
+  }
+  .btn-main {
+    @apply bg-cream text-ink enabled:hover:bg-white;
+  }
+  .btn-quiet {
+    @apply bg-raised text-cream enabled:hover:bg-edge;
+  }
+
+  .vinyl {
+    background: repeating-radial-gradient(circle, #0a1213 0 3px, #162224 3px 5px);
+  }
+  /* The light streaks make the rotation visible. */
+  .vinyl::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 9999px;
+    background: conic-gradient(
+      transparent 0 8%, rgb(255 255 255 / 0.13) 13%, transparent 18% 58%,
+      rgb(255 255 255 / 0.13) 63%, transparent 68%
+    );
+  }
+  @keyframes record-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  .spin {
+    animation: record-spin 2.4s linear infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .spin {
+      animation: none;
+    }
+  }
+}
