@@ -1,368 +1,307 @@
 {
   "categories": [
     {
-      "id": "pop",
-      "name": "Pop Hits",
-      "icon": "🎵",
+      "id": "women-power",
+      "name": "Women Power",
+      "icon": "🎸",
       "songs": [
         {
           "id": 1,
-          "title": "Blinding Lights",
-          "artist": "The Weeknd",
-          "youtubeUrl": "https://www.youtube.com/embed/4NRXx6U8ABQ?start=90&end=120&autoplay=1"
+          "title": "Call Me When You're Sober",
+          "artist": "Evanescence",
+          "youtubeUrl": "https://www.youtube.com/embed/_RrA-R5VHQs?start=90&end=120&autoplay=1"
         },
         {
           "id": 2,
-          "title": "Shape of You",
-          "artist": "Ed Sheeran",
-          "youtubeUrl": "https://www.youtube.com/embed/JGwWNGJdvx8?start=90&end=120&autoplay=1"
+          "title": "Любочка",
+          "artist": "Маша и Медведи",
+          "youtubeUrl": "https://www.youtube.com/embed/_e0mMPqXgwk?start=44&end=120&autoplay=1"
         },
         {
           "id": 3,
-          "title": "Anti-Hero",
-          "artist": "Taylor Swift",
-          "youtubeUrl": "https://www.youtube.com/embed/b1kbLWvqugk?start=90&end=120&autoplay=1"
+          "title": "Ex-Girlfriend",
+          "artist": "No Doubt",
+          "youtubeUrl": "https://www.youtube.com/embed/8Yqru5UXWGY?start=110&end=170&autoplay=1"
         },
         {
           "id": 4,
-          "title": "As It Was",
-          "artist": "Harry Styles",
-          "youtubeUrl": "https://www.youtube.com/embed/H5v3kku4y6Q?start=90&end=120&autoplay=1"
+          "title": "My Favourite Game",
+          "artist": "The Cardigans",
+          "youtubeUrl": "https://www.youtube.com/embed/u9WgtlgGAgs?start=90&end=120&autoplay=1"
         },
         {
           "id": 5,
-          "title": "Bad Habit",
-          "artist": "Steve Lacy",
-          "youtubeUrl": "https://www.youtube.com/embed/VF-r5TtlT9w?start=90&end=120&autoplay=1"
+          "title": "лбтд",
+          "artist": "кис-кис",
+          "youtubeUrl": "https://www.youtube.com/embed/A-ouS-cBu8I?start=90&end=120&autoplay=1"
         },
         {
           "id": 6,
-          "title": "Flowers",
-          "artist": "Miley Cyrus",
-          "youtubeUrl": "https://www.youtube.com/embed/G7KNmW9a75Y?start=90&end=120&autoplay=1"
+          "title": "Decode",
+          "artist": "Paramore",
+          "youtubeUrl": "https://www.youtube.com/embed/RvnkAtWcKYg?start=90&end=120&autoplay=1"
         },
         {
           "id": 7,
-          "title": "Levitating",
-          "artist": "Dua Lipa",
-          "youtubeUrl": "https://www.youtube.com/embed/TUVcZfQe-Kw?start=90&end=120&autoplay=1"
+          "title": "Frozen",
+          "artist": "Within Temptation",
+          "youtubeUrl": "https://www.youtube.com/embed/JizBVv-J5_0?start=90&end=120&autoplay=1"
         },
         {
           "id": 8,
+          "title": "Милый",
+          "artist": "Обе Две",
+          "youtubeUrl": "https://www.youtube.com/embed/CT1wR8AMOaY?start=44&end=120&autoplay=1"
+        },
+        {
+          "id": 9,
+          "title": "Черта",
+          "artist": "Tracktor Bowling",
+          "youtubeUrl": "https://www.youtube.com/embed/rjWomQOzKTE?start=75&end=120&autoplay=1"
+        }
+      ]
+    },
+    {
+      "id": "food-songs",
+      "name": "Food Songs",
+      "icon": "🍔",
+      "songs": [
+        {
+          "id": 10,
+          "title": "Пей пиво!",
+          "artist": "Дискотека Авария",
+          "youtubeUrl": "https://www.youtube.com/embed/z_pu-rnwOdI?start=90&end=120&autoplay=1"
+        },
+        {
+          "id": 11,
+          "title": "Ели мясо мужики",
+          "artist": "Король и Шут",
+          "youtubeUrl": "https://www.youtube.com/embed/Khf87sktqoQ?start=20&end=120&autoplay=1"
+        },
+        {
+          "id": 12,
+          "title": "Чай, сахар",
+          "artist": "Хлеб",
+          "youtubeUrl": "https://www.youtube.com/embed/oLJGQtdG4Ys?start=36&end=120&autoplay=1"
+        },
+        {
+          "id": 13,
           "title": "Watermelon Sugar",
           "artist": "Harry Styles",
           "youtubeUrl": "https://www.youtube.com/embed/E07s5ZYygMg?start=90&end=120&autoplay=1"
         },
         {
-          "id": 9,
-          "title": "Good 4 U",
-          "artist": "Olivia Rodrigo",
-          "youtubeUrl": "https://www.youtube.com/embed/gNi_6U5Pm_o?start=90&end=120&autoplay=1"
-        }
-      ]
-    },
-    {
-      "id": "rock",
-      "name": "Rock Classics",
-      "icon": "🎸",
-      "songs": [
-        {
-          "id": 10,
-          "title": "Bohemian Rhapsody",
-          "artist": "Queen",
-          "youtubeUrl": "https://www.youtube.com/embed/fJ9rUzIMcZQ?start=90&end=120&autoplay=1"
-        },
-        {
-          "id": 11,
-          "title": "Stairway to Heaven",
-          "artist": "Led Zeppelin",
-          "youtubeUrl": "https://www.youtube.com/embed/QkF3oxiDcMI?start=90&end=120&autoplay=1"
-        },
-        {
-          "id": 12,
-          "title": "Sweet Child O' Mine",
-          "artist": "Guns N' Roses",
-          "youtubeUrl": "https://www.youtube.com/embed/1w7OgIMMRc4?start=90&end=120&autoplay=1"
-        },
-        {
-          "id": 13,
-          "title": "Don't Stop Believin'",
-          "artist": "Journey",
-          "youtubeUrl": "https://www.youtube.com/embed/1k8craCGpgs?start=90&end=120&autoplay=1"
-        },
-        {
           "id": 14,
-          "title": "Hotel California",
-          "artist": "Eagles",
-          "youtubeUrl": "https://www.youtube.com/embed/09839DpTctU?start=90&end=120&autoplay=1"
+          "title": "Два кусочека колбаски",
+          "artist": "Комбинация",
+          "youtubeUrl": "https://www.youtube.com/embed/Zbgr6Hpqcpg?start=54&end=120&autoplay=1"
         },
         {
           "id": 15,
-          "title": "Thunderstruck",
-          "artist": "AC/DC",
-          "youtubeUrl": "https://www.youtube.com/embed/v2AC41dglnM?start=90&end=120&autoplay=1"
+          "title": "Bon Appétit",
+          "artist": "Katy Perry feat. Migos",
+          "youtubeUrl": "https://www.youtube.com/embed/dPI-mRFEIH0?start=90&end=120&autoplay=1"
         },
         {
           "id": 16,
-          "title": "Smells Like Teen Spirit",
-          "artist": "Nirvana",
-          "youtubeUrl": "https://www.youtube.com/embed/hTWKbfoikeg?start=90&end=120&autoplay=1"
+          "title": "Ягода малинка",
+          "artist": "ХАБИБ",
+          "youtubeUrl": "https://www.youtube.com/embed/Rt2zZSaOFtw?start=100&end=120&autoplay=1"
         },
         {
           "id": 17,
-          "title": "We Will Rock You",
-          "artist": "Queen",
-          "youtubeUrl": "https://www.youtube.com/embed/-tJYN-eG1zk?start=90&end=120&autoplay=1"
+          "title": "Пломбир",
+          "artist": "PHARAOH",
+          "youtubeUrl": "https://www.youtube.com/embed/KpPcmkuYjfw?start=14&end=120&autoplay=1"
         },
         {
           "id": 18,
-          "title": "Back in Black",
-          "artist": "AC/DC",
-          "youtubeUrl": "https://www.youtube.com/embed/pAgnJDJN4VA?start=90&end=120&autoplay=1"
+          "title": "Cookie Jar",
+          "artist": "Gym Class Heroes feat. The-Dream",
+          "youtubeUrl": "https://www.youtube.com/embed/HrjRj4uQQ1o?start=80&end=120&autoplay=1"
         }
       ]
     },
     {
-      "id": "hiphop",
-      "name": "Hip-Hop",
-      "icon": "🎤",
-      "songs": [
-        {
-          "id": 19,
-          "title": "God's Plan",
-          "artist": "Drake",
-          "youtubeUrl": "https://www.youtube.com/embed/xpVfcZ0ZcFM?start=90&end=120&autoplay=1"
-        },
-        {
-          "id": 20,
-          "title": "HUMBLE.",
-          "artist": "Kendrick Lamar",
-          "youtubeUrl": "https://www.youtube.com/embed/tvTRZJ-4EyI?start=90&end=120&autoplay=1"
-        },
-        {
-          "id": 21,
-          "title": "Lose Yourself",
-          "artist": "Eminem",
-          "youtubeUrl": "https://www.youtube.com/embed/_Yhyp-_hX2s?start=90&end=120&autoplay=1"
-        },
-        {
-          "id": 22,
-          "title": "Sicko Mode",
-          "artist": "Travis Scott",
-          "youtubeUrl": "https://www.youtube.com/embed/6ONRf7h3Mdk?start=90&end=120&autoplay=1"
-        },
-        {
-          "id": 23,
-          "title": "Old Town Road",
-          "artist": "Lil Nas X",
-          "youtubeUrl": "https://www.youtube.com/embed/w2Ov5jzm3j8?start=90&end=120&autoplay=1"
-        },
-        {
-          "id": 24,
-          "title": "Lucid Dreams",
-          "artist": "Juice WRLD",
-          "youtubeUrl": "https://www.youtube.com/embed/mzB1VGllGMA?start=90&end=120&autoplay=1"
-        },
-        {
-          "id": 25,
-          "title": "Sunflower",
-          "artist": "Post Malone",
-          "youtubeUrl": "https://www.youtube.com/embed/ApXoWvfEYVU?start=90&end=120&autoplay=1"
-        },
-        {
-          "id": 26,
-          "title": "Rockstar",
-          "artist": "Post Malone",
-          "youtubeUrl": "https://www.youtube.com/embed/UceaB4D0jpo?start=90&end=120&autoplay=1"
-        },
-        {
-          "id": 27,
-          "title": "Without Me",
-          "artist": "Eminem",
-          "youtubeUrl": "https://www.youtube.com/embed/YVkUvmDQ3HY?start=90&end=120&autoplay=1"
-        }
-      ]
-    },
-    {
-      "id": "electronic",
-      "name": "Electronic",
-      "icon": "🎧",
-      "songs": [
-        {
-          "id": 28,
-          "title": "Levels",
-          "artist": "Avicii",
-          "youtubeUrl": "https://www.youtube.com/embed/_ovdm2yX4MA?start=90&end=120&autoplay=1"
-        },
-        {
-          "id": 29,
-          "title": "Titanium",
-          "artist": "David Guetta ft. Sia",
-          "youtubeUrl": "https://www.youtube.com/embed/JRfuAukYTKg?start=90&end=120&autoplay=1"
-        },
-        {
-          "id": 30,
-          "title": "Clarity",
-          "artist": "Zedd",
-          "youtubeUrl": "https://www.youtube.com/embed/IxxstCcJlsc?start=90&end=120&autoplay=1"
-        },
-        {
-          "id": 31,
-          "title": "Bangarang",
-          "artist": "Skrillex",
-          "youtubeUrl": "https://www.youtube.com/embed/YJVmu6yttiw?start=90&end=120&autoplay=1"
-        },
-        {
-          "id": 32,
-          "title": "Animals",
-          "artist": "Martin Garrix",
-          "youtubeUrl": "https://www.youtube.com/embed/gCYcHz2k5x0?start=90&end=120&autoplay=1"
-        },
-        {
-          "id": 33,
-          "title": "Wake Me Up",
-          "artist": "Avicii",
-          "youtubeUrl": "https://www.youtube.com/embed/IcrbM1l_BoI?start=90&end=120&autoplay=1"
-        },
-        {
-          "id": 34,
-          "title": "Closer",
-          "artist": "The Chainsmokers",
-          "youtubeUrl": "https://www.youtube.com/embed/PT2_F-1esPk?start=90&end=120&autoplay=1"
-        },
-        {
-          "id": 35,
-          "title": "Lean On",
-          "artist": "Major Lazer",
-          "youtubeUrl": "https://www.youtube.com/embed/YqeW9_5kURI?start=90&end=120&autoplay=1"
-        },
-        {
-          "id": 36,
-          "title": "Silence",
-          "artist": "Marshmello",
-          "youtubeUrl": "https://www.youtube.com/embed/tkFpNVxzhTs?start=90&end=120&autoplay=1"
-        }
-      ]
-    },
-    {
-      "id": "oldies",
-      "name": "Oldies",
+      "id": "radio-2017",
+      "name": "Radio 2017",
       "icon": "📻",
       "songs": [
         {
-          "id": 37,
-          "title": "My Girl",
-          "artist": "The Temptations",
-          "youtubeUrl": "https://www.youtube.com/embed/C_CSjcm-z1w?start=90&end=120&autoplay=1"
+          "id": 19,
+          "title": "Shape of You",
+          "artist": "Ed Sheeran",
+          "youtubeUrl": "https://www.youtube.com/embed/JGwWNGJdvx8?start=90&end=120&autoplay=1"
         },
         {
-          "id": 38,
-          "title": "Stand By Me",
-          "artist": "Ben E. King",
-          "youtubeUrl": "https://www.youtube.com/embed/hwZNL7QVJjE?start=90&end=120&autoplay=1"
+          "id": 20,
+          "title": "Believer",
+          "artist": "Imagine Dragons",
+          "youtubeUrl": "https://www.youtube.com/embed/7wtfhZwyrcc?start=90&end=120&autoplay=1"
         },
         {
-          "id": 39,
-          "title": "What a Wonderful World",
-          "artist": "Louis Armstrong",
-          "youtubeUrl": "https://www.youtube.com/embed/VqhCQZaH4Vs?start=90&end=120&autoplay=1"
+          "id": 21,
+          "title": "В Космосе",
+          "artist": "Serebro",
+          "youtubeUrl": "https://www.youtube.com/embed/M31jewD0ZQk?start=21&end=120&autoplay=1"
         },
         {
-          "id": 40,
-          "title": "I Want to Hold Your Hand",
-          "artist": "The Beatles",
-          "youtubeUrl": "https://www.youtube.com/embed/jenWdylTtzs?start=90&end=120&autoplay=1"
+          "id": 22,
+          "title": "No Lie",
+          "artist": "Sean Paul ft. Dua Lipa",
+          "youtubeUrl": "https://www.youtube.com/embed/GzU8KqOY8YA?start=46&end=120&autoplay=1"
         },
         {
-          "id": 41,
-          "title": "Good Vibrations",
-          "artist": "The Beach Boys",
-          "youtubeUrl": "https://www.youtube.com/embed/Eab_beh07HU?start=90&end=120&autoplay=1"
+          "id": 23,
+          "title": "Human",
+          "artist": "Rag'n'Bone Man",
+          "youtubeUrl": "https://www.youtube.com/embed/L3wKzyIN1yk?start=100&end=170&autoplay=1"
         },
         {
-          "id": 42,
-          "title": "Dancing Queen",
-          "artist": "ABBA",
-          "youtubeUrl": "https://www.youtube.com/embed/xFrGuyw1V8s?start=90&end=120&autoplay=1"
+          "id": 24,
+          "title": "Лейла",
+          "artist": "Jah Khalib",
+          "youtubeUrl": "https://www.youtube.com/embed/m96VzAzvb8Q?start=90&end=120&autoplay=1"
         },
         {
-          "id": 43,
-          "title": "I Can't Help Myself",
-          "artist": "Four Tops",
-          "youtubeUrl": "https://www.youtube.com/embed/s3bksUSPB4c?start=90&end=120&autoplay=1"
+          "id": 25,
+          "title": "Way Down We Go",
+          "artist": "KALEO",
+          "youtubeUrl": "https://www.youtube.com/embed/0-7IHOXkiV8?start=90&end=120&autoplay=1"
         },
         {
-          "id": 44,
-          "title": "Build Me Up Buttercup",
-          "artist": "The Foundations",
-          "youtubeUrl": "https://www.youtube.com/embed/iol0B-clFFM?start=90&end=120&autoplay=1"
+          "id": 26,
+          "title": "Be Mine",
+          "artist": "Ofenbach",
+          "youtubeUrl": "https://www.youtube.com/embed/oNWOC_Pvo4w?start=90&end=120&autoplay=1"
         },
         {
-          "id": 45,
-          "title": "Mr. Blue Sky",
-          "artist": "Electric Light Orchestra",
-          "youtubeUrl": "https://www.youtube.com/embed/wuJIqmha2Hc?start=90&end=120&autoplay=1"
+          "id": 27,
+          "title": "Вите надо выйти",
+          "artist": "ESTRADARADA",
+          "youtubeUrl": "https://www.youtube.com/embed/HO6ebtWczX8?start=90&end=120&autoplay=1"
         }
       ]
     },
     {
-      "id": "country",
-      "name": "Country",
-      "icon": "🤠",
+      "id": "city-hits",
+      "name": "City Hits",
+      "icon": "🌍",
       "songs": [
         {
-          "id": 46,
-          "title": "Sweet Caroline",
-          "artist": "Neil Diamond",
-          "youtubeUrl": "https://www.youtube.com/embed/1vhFnTjia_I?start=90&end=120&autoplay=1"
+          "id": 28,
+          "title": "Город, которого нет",
+          "artist": "Игорь Корнелюк",
+          "youtubeUrl": "https://www.youtube.com/embed/NhINs_fS2Us?start=90&end=120&autoplay=1"
         },
         {
-          "id": 47,
-          "title": "Friends in Low Places",
-          "artist": "Garth Brooks",
-          "youtubeUrl": "https://www.youtube.com/embed/mvCgSqPZ4EM?start=90&end=120&autoplay=1"
+          "id": 29,
+          "title": "Владивосток 2000",
+          "artist": "Мумий Тролль",
+          "youtubeUrl": "https://www.youtube.com/embed/nj5nuYYrZvg?start=90&end=120&autoplay=1"
         },
         {
-          "id": 48,
-          "title": "Wagon Wheel",
-          "artist": "Darius Rucker",
-          "youtubeUrl": "https://www.youtube.com/embed/hvKyBcCDOB4?start=90&end=120&autoplay=1"
+          "id": 30,
+          "title": "Barcelona",
+          "artist": "Freddie Mercury & Montserrat Caballé",
+          "youtubeUrl": "https://www.youtube.com/embed/Y1fiOJDXA-E?start=90&end=120&autoplay=1"
         },
         {
-          "id": 49,
-          "title": "Cruise",
-          "artist": "Florida Georgia Line",
-          "youtubeUrl": "https://www.youtube.com/embed/bmZ9xRO7M4E?start=90&end=120&autoplay=1"
+          "id": 31,
+          "title": "Вологда",
+          "artist": "Песняры",
+          "youtubeUrl": "https://www.youtube.com/embed/90KiaZWqOIg?start=90&end=120&autoplay=1"
         },
         {
-          "id": 50,
-          "title": "Body Like a Back Road",
-          "artist": "Sam Hunt",
-          "youtubeUrl": "https://www.youtube.com/embed/qGbW-8puWvs?start=90&end=120&autoplay=1"
+          "id": 32,
+          "title": "MOSCOW NEVER SLEEPS",
+          "artist": "DJ Smash",
+          "youtubeUrl": "https://www.youtube.com/embed/T5Qnipn6cZc?start=40&end=120&autoplay=1"
         },
         {
-          "id": 51,
-          "title": "Chicken Fried",
-          "artist": "Zac Brown Band",
-          "youtubeUrl": "https://www.youtube.com/embed/e4ujS1er1r0?start=90&end=120&autoplay=1"
+          "id": 33,
+          "title": "Welcome to St. Tropez",
+          "artist": "DJ Antoine vs. Timati feat. Kalenna",
+          "youtubeUrl": "https://www.youtube.com/embed/OePWFOEaVkg?start=90&end=120&autoplay=1"
         },
         {
-          "id": 52,
-          "title": "Tennessee Whiskey",
-          "artist": "Chris Stapleton",
-          "youtubeUrl": "https://www.youtube.com/embed/4zAThXFOy2c?start=90&end=120&autoplay=1"
+          "id": 34,
+          "title": "Комарово",
+          "artist": "Игорь Скляр",
+          "youtubeUrl": "https://www.youtube.com/embed/G6NqhIYzpZM?start=90&end=120&autoplay=1"
         },
         {
-          "id": 53,
-          "title": "Humble and Kind",
-          "artist": "Tim McGraw",
-          "youtubeUrl": "https://www.youtube.com/embed/awzNHuGqoMc?start=90&end=120&autoplay=1"
+          "id": 35,
+          "title": "Еду в Магадан",
+          "artist": "Вася Обломов",
+          "youtubeUrl": "https://www.youtube.com/embed/OZB6s9GDvXI?start=90&end=120&autoplay=1"
         },
         {
-          "id": 54,
-          "title": "The Good Stuff",
-          "artist": "Kenny Chesney",
-          "youtubeUrl": "https://www.youtube.com/embed/WMhHLXzGoto?start=90&end=120&autoplay=1"
+          "id": 36,
+          "title": "Сан-Франциско",
+          "artist": "Кар-Мэн",
+          "youtubeUrl": "https://www.youtube.com/embed/372kTW2pL_c?start=90&end=120&autoplay=1"
+        }
+      ]
+    },
+    {
+      "id": "new-year-cinema",
+      "name": "New Year Cinema",
+      "icon": "🎄",
+      "songs": [
+        {
+          "id": 37,
+          "title": "Пять минут — Людмила Гурченко",
+          "artist": "Карнавальная ночь",
+          "youtubeUrl": "https://www.youtube.com/embed/5viIzp4rxC0?start=20&end=120&autoplay=1"
+        },
+        {
+          "id": 38,
+          "title": "Я не поняла — Верка Сердючка & ВИА Гра",
+          "artist": "Золушка",
+          "youtubeUrl": "https://www.youtube.com/embed/3EfH78eBRb8?start=140&end=190&autoplay=1"
+        },
+        {
+          "id": 39,
+          "title": "Звенит январская вьюга — Нина Бродская",
+          "artist": "Иван Васильевич меняет профессию",
+          "youtubeUrl": "https://www.youtube.com/embed/zJoMvHzMj8g?start=90&end=120&autoplay=1"
+        },
+        {
+          "id": 40,
+          "title": "Somewhere in My Memory — John Williams",
+          "artist": "Один дома",
+          "youtubeUrl": "https://www.youtube.com/embed/5kHH6LJpEbQ?start=60&end=120&autoplay=1"
+        },
+        {
+          "id": 41,
+          "title": "Со мною вот что происходит — Сергей Никитин",
+          "artist": "Ирония судьбы, или С лёгким паром!",
+          "youtubeUrl": "https://www.youtube.com/embed/_vsoHttxJCE?start=3&end=120&autoplay=1"
+        },
+        {
+          "id": 42,
+          "title": "Песня Оксаны (Я же говорила) — Ани Лорак",
+          "artist": "Вечера на хуторе близ Диканьки",
+          "youtubeUrl": "https://www.youtube.com/embed/C5lFlWXLEvY?start=90&end=120&autoplay=1"
+        },
+        {
+          "id": 43,
+          "title": "Gremlins Theme — Jerry Goldsmith (версия Geek Music)",
+          "artist": "Гремлины",
+          "youtubeUrl": "https://www.youtube.com/embed/8zWSrT2TfBc?start=51&end=120&autoplay=1"
+        },
+        {
+          "id": 44,
+          "title": "Время не властно — Митя Фомин",
+          "artist": "Ёлки",
+          "youtubeUrl": "https://www.youtube.com/embed/Ehmrh3pRXOY?start=90&end=120&autoplay=1"
+        },
+        {
+          "id": 45,
+          "title": "All Alone on Christmas — Darlene Love",
+          "artist": "Один дома 2",
+          "youtubeUrl": "https://www.youtube.com/embed/r1uJPGRfO5Y?start=90&end=120&autoplay=1"
         }
       ]
     }

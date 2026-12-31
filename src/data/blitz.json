@@ -21,44 +21,14 @@
       "youtubeUrl": "https://www.youtube.com/embed/TUVcZfQe-Kw?start=90"
     },
     {
-      "title": "Good 4 U",
-      "artist": "Olivia Rodrigo",
-      "youtubeUrl": "https://www.youtube.com/embed/gNi_6U5Pm_o?start=90"
-    },
-    {
-      "title": "Bohemian Rhapsody",
-      "artist": "Queen",
-      "youtubeUrl": "https://www.youtube.com/embed/fJ9rUzIMcZQ?start=90"
-    },
-    {
-      "title": "Sweet Child O' Mine",
-      "artist": "Guns N' Roses",
-      "youtubeUrl": "https://www.youtube.com/embed/1w7OgIMMRc4?start=90"
-    },
-    {
       "title": "Hotel California",
       "artist": "Eagles",
       "youtubeUrl": "https://www.youtube.com/embed/09839DpTctU?start=90"
     },
     {
-      "title": "Thunderstruck",
-      "artist": "AC/DC",
-      "youtubeUrl": "https://www.youtube.com/embed/v2AC41dglnM?start=90"
-    },
-    {
       "title": "Smells Like Teen Spirit",
       "artist": "Nirvana",
       "youtubeUrl": "https://www.youtube.com/embed/hTWKbfoikeg?start=90"
-    },
-    {
-      "title": "We Will Rock You",
-      "artist": "Queen",
-      "youtubeUrl": "https://www.youtube.com/embed/-tJYN-eG1zk?start=90"
-    },
-    {
-      "title": "Back in Black",
-      "artist": "AC/DC",
-      "youtubeUrl": "https://www.youtube.com/embed/pAgnJDJN4VA?start=90"
     },
     {
       "title": "God's Plan",
@@ -74,16 +44,6 @@
       "title": "Lose Yourself",
       "artist": "Eminem",
       "youtubeUrl": "https://www.youtube.com/embed/_Yhyp-_hX2s?start=90"
-    },
-    {
-      "title": "Old Town Road",
-      "artist": "Lil Nas X",
-      "youtubeUrl": "https://www.youtube.com/embed/w2Ov5jzm3j8?start=90"
-    },
-    {
-      "title": "Sunflower",
-      "artist": "Post Malone",
-      "youtubeUrl": "https://www.youtube.com/embed/ApXoWvfEYVU?start=90"
     },
     {
       "title": "Rockstar",
@@ -229,6 +189,31 @@
       "title": "Зацепила",
       "artist": "Артур Пирожков",
       "youtubeUrl": "https://www.youtube.com/embed/ewyxEWrIErM?start=60"
+    },
+    {
+      "title": "Марабу",
+      "artist": "ATL",
+      "youtubeUrl": "https://www.youtube.com/embed/GUOTtXDDxSI?start=60"
+    },
+    {
+      "title": "Пуля-дура",
+      "artist": "Хаски",
+      "youtubeUrl": "https://www.youtube.com/embed/y0D4SPN1Iq0?start=60"
+    },
+    {
+      "title": "Вокруг шум",
+      "artist": "Каста",
+      "youtubeUrl": "https://www.youtube.com/embed/8zHjanBzZt8?start=60"
+    },
+    {
+      "title": "Вечеринка",
+      "artist": "Скриптонит",
+      "youtubeUrl": "https://www.youtube.com/embed/GSRUvfzuz0Y?start=60"
+    },
+    {
+      "title": "Выдыхай",
+      "artist": "Noize MC",
+      "youtubeUrl": "https://www.youtube.com/embed/S8VuUv4hwEo?start=60"
     }
   ]
 }
