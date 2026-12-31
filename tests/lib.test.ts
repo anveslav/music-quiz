@@ -130,11 +130,12 @@ test('double, Grinch and blitz change the score, and undo reverts them', () => {
   const doubled: GameAction = { type: 'judge', songKey: '0-0', outcome: 'correct' };
   const robbed: GameAction = { type: 'judge', songKey: '0-1', outcome: 'correct' };
   assert.deepEqual(score(play(doubled)), [200, 0]);
-  assert.deepEqual(score(play(doubled, robbed)), [100, 200]);
+  assert.deepEqual(score(play(doubled, robbed)), [0, 300]); // only 200 to steal
   assert.deepEqual(score(play(doubled, robbed, { type: 'undo' })), [200, 0]);
   assert.deepEqual(score(play(robbed)), [100, 0]); // nothing to steal
   const blitz = play({ type: 'blitz', songKey: '0-2', guessed: 6 });
   assert.deepEqual(score(blitz), [300, 0]);
+  assert.deepEqual(score(gameReducer(blitz, robbed)), [0, 400]); // the full 300 stolen
   assert.equal(blitz.currentTeam, 1);
 });
 

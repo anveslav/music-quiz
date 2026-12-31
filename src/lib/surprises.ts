@@ -6,7 +6,7 @@ const SURPRISE_COUNTS: Record<SurpriseKind, number> = { blitz: 1, hint: 2, doubl
 /** The blitz always hides here. If the song list has no such category, its place is random. */
 export const BLITZ_PLACE = { categoryId: 'new-year-cinema', song: 1 };
 
-export const GRINCH_STEAL = 100;
+export const GRINCH_STEAL = 300;
 export const BLITZ_POINTS = 50;
 export const BLITZ_SECONDS = 60;
 export const BLITZ_CLIP_SECONDS = 10;
