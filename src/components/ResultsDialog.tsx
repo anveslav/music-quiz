@@ -21,7 +21,7 @@ export function ResultsDialog({ names, scores, turns, onNewGame, onClose }: Resu
     <Dialog title={tie ? "It's a tie!" : `${names[winner]} wins!`} onClose={onClose}>
       <div className="mb-8 flex h-72 items-end gap-3">
         {TEAMS.map((team) => {
-          const answered = turns.filter((t) => t.team === team && t.outcome !== 'skipped');
+          const answered = turns.filter((t) => t.team === team && (t.outcome === 'correct' || t.outcome === 'incorrect'));
           const correct = answered.filter((t) => t.outcome === 'correct').length;
           return (
             <div

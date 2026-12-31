@@ -61,11 +61,20 @@
       transform: rotate(360deg);
     }
   }
+  .surprise-pop {
+    animation: surprise-pop 0.6s cubic-bezier(0.2, 1.6, 0.4, 1);
+  }
+  @keyframes surprise-pop {
+    from {
+      transform: scale(0) rotate(-40deg);
+    }
+  }
   .spin {
     animation: record-spin 2.4s linear infinite;
   }
   @media (prefers-reduced-motion: reduce) {
-    .spin {
+    .spin,
+    .surprise-pop {
       animation: none;
     }
   }

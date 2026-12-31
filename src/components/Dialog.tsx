@@ -2,12 +2,13 @@ import { useEffect, useRef, type ReactNode } from 'react';
 
 interface DialogProps {
   title: string;
+  wide?: boolean;
   onClose: () => void;
   children: ReactNode;
 }
 
 /** Native modal dialog: focus trapping and Escape come from the browser. Mount it to open it. */
-export function Dialog({ title, onClose, children }: DialogProps) {
+export function Dialog({ title, wide, onClose, children }: DialogProps) {
   const ref = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -24,7 +25,7 @@ export function Dialog({ title, onClose, children }: DialogProps) {
         event.preventDefault();
         onClose();
       }}
-      className="w-[34rem] rounded-3xl bg-panel p-9 text-cream"
+      className={`${wide ? 'w-[64rem]' : 'w-[34rem]'} rounded-3xl bg-panel p-9 text-cream`}
     >
       <h2 className="mb-6 font-display text-2xl font-extrabold">{title}</h2>
       {children}

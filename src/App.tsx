@@ -1,17 +1,23 @@
 import { useState } from 'react';
+import { BlitzPanel } from './components/BlitzPanel';
 import { ResetDialog } from './components/ResetDialog';
 import { ResultsDialog } from './components/ResultsDialog';
 import { RulesDialog } from './components/RulesDialog';
 import { ScoreBoard } from './components/ScoreBoard';
 import { SongBoard } from './components/SongBoard';
+import { SongPanel } from './components/SongPanel';
 import { Stage } from './components/Stage';
+import { SurpriseIntro } from './components/SurpriseIntro';
 import { TeamsDialog } from './components/TeamsDialog';
 import { FestiveDecor } from './festive/FestiveDecor';
 import { nextSpark } from './festive/sparks';
 import { useFestive } from './festive/useFestive';
+import { useBlitz } from './hooks/useBlitz';
 import { useClipPlayer } from './hooks/useClipPlayer';
 import { useGame } from './hooks/useGame';
+import { getUsableHints, hasMark, songValue } from './lib/game';
 import { createDeck, QUESTIONS } from './lib/questions';
+import { BLITZ_POINTS, BLITZ_SECONDS } from './lib/surprises';
 import type { BoardSong, Outcome } from './types';
 
 const drawQuestion = createDeck(QUESTIONS);
@@ -19,16 +25,19 @@ const drawQuestion = createDeck(QUESTIONS);
 type OpenDialog = 'rules' | 'teams' | 'reset' | 'results' | null;
 
 export default function App() {
-  const { catalog, songsByKey, game, dispatch, scores, turnsByKey } = useGame();
+  const { catalog, songsByKey, game, dispatch, resetGame, scores, hints, turnsByKey } = useGame();
   const player = useClipPlayer();
+  const blitz = useBlitz(player);
   const { festive, toggleFestive } = useFestive();
   const [song, setSong] = useState<BoardSong | null>(null);
+  const [showIntro, setShowIntro] = useState(false);
   const [question, setQuestion] = useState('');
   const [spark, setSpark] = useState<string | null>(null);
   const [dialog, setDialog] = useState<OpenDialog>(null);
   const closeDialog = () => setDialog(null);
 
   const { teamNames, currentTeam, turns } = game;
+  const surprise = song ? game.surprises[song.key] : undefined;
   const lastSong = songsByKey.get(turns.at(-1)?.songKey ?? '');
 
   const openSong = (picked: BoardSong) => {
@@ -36,7 +45,16 @@ export default function App() {
     setQuestion(drawQuestion());
     setSpark(nextSpark(spark));
     dispatch({ type: 'play', songKey: picked.key });
-    player.load(picked.clip);
+    const kind = game.surprises[picked.key];
+    const announce = kind === 'blitz' || (kind !== undefined && !hasMark(game.found, picked.key));
+    setShowIntro(announce);
+    if (!announce) player.load(picked.clip);
+  };
+
+  const leaveIntro = () => {
+    setShowIntro(false);
+    if (surprise === 'blitz') blitz.start();
+    else if (song) player.load(song.clip);
   };
 
   const replaySong = () => {
@@ -46,6 +64,7 @@ export default function App() {
 
   const closeSong = () => {
     player.stop();
+    blitz.clear();
     setSong(null);
   };
 
@@ -55,10 +74,59 @@ export default function App() {
     closeSong();
   };
 
+  const saveBlitz = (guessed: number) => {
+    if (!song) return;
+    dispatch({ type: 'blitz', songKey: song.key, guessed });
+    closeSong();
+  };
+
   const startNewGame = () => {
     closeSong();
-    dispatch({ type: 'reset' });
+    resetGame();
     closeDialog();
+  };
+
+  const renderPanel = () => {
+    if (!song) return null;
+    const team = { teamName: teamNames[currentTeam], team: currentTeam };
+    if (showIntro && surprise) {
+      return <SurpriseIntro kind={surprise} {...team} onContinue={leaveIntro} />;
+    }
+    if (blitz.round) {
+      return (
+        <BlitzPanel
+          round={blitz.round}
+          elapsed={blitz.elapsed}
+          loading={player.status === 'loading'}
+          {...team}
+          onAnswer={blitz.answer}
+          onFinish={() => blitz.finish()}
+          onToggle={blitz.toggleAnswer}
+          onSave={saveBlitz}
+        />
+      );
+    }
+    return (
+      <SongPanel
+        song={song}
+        surprise={surprise}
+        value={songValue(song, game.surprises)}
+        status={player.status}
+        error={player.error}
+        revealed={game.revealed.includes(song.key)}
+        question={question}
+        {...team}
+        hinted={hasMark(game.hinted, song.key)}
+        hints={getUsableHints(game, song.key)[currentTeam]}
+        onUseHint={() => dispatch({ type: 'useHint', songKey: song.key })}
+        onPause={player.pause}
+        onResume={player.resume}
+        onReplay={replaySong}
+        onRetry={() => player.load(song.clip)}
+        onReveal={() => dispatch({ type: 'reveal', songKey: song.key })}
+        onJudge={judge}
+      />
+    );
   };
 
   const controls = [
@@ -86,6 +154,7 @@ export default function App() {
       <ScoreBoard
         names={teamNames}
         scores={scores}
+        hints={hints}
         currentTeam={currentTeam}
         festive={festive}
         onToggleFestive={toggleFestive}
@@ -125,23 +194,16 @@ export default function App() {
         </div>
         <Stage
           song={song}
-          question={question}
+          label={surprise === 'blitz' ? BLITZ_POINTS : song ? songValue(song, game.surprises) : 0}
           spark={festive ? spark : null}
           playerContainerRef={player.containerRef}
-          status={player.status}
-          elapsed={player.elapsed}
-          error={player.error}
-          revealed={song !== null && game.revealed.includes(song.key)}
-          teamName={teamNames[currentTeam]}
-          team={currentTeam}
-          onPause={player.pause}
-          onResume={player.resume}
-          onReplay={replaySong}
-          onRetry={() => song && player.load(song.clip)}
-          onReveal={() => song && dispatch({ type: 'reveal', songKey: song.key })}
-          onJudge={judge}
+          playing={player.status === 'playing'}
+          elapsed={blitz.round ? blitz.elapsed : player.elapsed}
+          duration={showIntro ? null : blitz.round ? BLITZ_SECONDS : (song?.clip?.duration ?? null)}
           onClose={closeSong}
-        />
+        >
+          {renderPanel()}
+        </Stage>
       </main>
 
       {dialog === 'rules' && <RulesDialog onClose={closeDialog} />}

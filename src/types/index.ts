@@ -48,8 +48,24 @@ export interface BoardCategory {
 export type TeamIndex = 0 | 1;
 export type Outcome = 'correct' | 'incorrect' | 'skipped';
 
+export type SurpriseKind = 'blitz' | 'hint' | 'double' | 'grinch';
+
 export interface Turn {
   songKey: string;
   team: TeamIndex;
-  outcome: Outcome;
+  outcome: Outcome | 'blitz';
+  /** Songs guessed in a blitz. */
+  guessed?: number;
+}
+
+/** A song together with the team that did something on it. */
+export interface SongMark {
+  songKey: string;
+  team: TeamIndex;
+}
+
+export interface BlitzSong {
+  title: string;
+  artist: string;
+  clip: Clip;
 }

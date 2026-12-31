@@ -1,5 +1,6 @@
-import { Check, Headphones, SkipForward, X } from 'lucide-react';
+import { Check, Headphones, SkipForward, X, Zap } from 'lucide-react';
 import type { BoardCategory, BoardSong, Turn } from '../types';
+import { BLITZ_POINTS } from '../lib/surprises';
 import { LEVEL_BG, TEAM_BG, TEAM_TEXT } from './theme';
 
 interface SongBoardProps {
@@ -15,25 +16,32 @@ const OUTCOME = {
   correct: { icon: Check, label: 'correct' },
   incorrect: { icon: X, label: 'incorrect' },
   skipped: { icon: SkipForward, label: 'skipped' },
+  blitz: { icon: Zap, label: 'blitz' },
 };
 
 function JudgedTile({ song, turn, teamName }: { song: BoardSong; turn: Turn; teamName: string }) {
   const { icon: Icon, label } = OUTCOME[turn.outcome];
   const badge =
-    turn.outcome === 'correct'
+    turn.outcome === 'correct' || turn.outcome === 'blitz'
       ? `${TEAM_BG[turn.team]} text-ink`
       : `bg-night ${turn.outcome === 'incorrect' ? TEAM_TEXT[turn.team] : 'text-mist'}`;
+  const guessed = turn.guessed ?? 0;
+  // The blitz replaces the song, so its title stays secret.
+  const [heading, detail] =
+    turn.outcome === 'blitz'
+      ? [`Blitz +${guessed * BLITZ_POINTS}`, `${guessed} guessed`]
+      : [song.artist, song.title];
   return (
     <div
       className="flex min-h-0 items-center gap-2 overflow-hidden rounded-xl bg-panel px-2.5"
-      title={`${song.artist} – ${song.title} (${teamName}: ${label})`}
+      title={`${heading} – ${detail} (${teamName}: ${label})`}
     >
       <span className={`shrink-0 rounded-full p-1 ${badge}`}>
         <Icon className="h-3.5 w-3.5" aria-label={`${teamName}: ${label}`} />
       </span>
       <span className="min-w-0 text-sm leading-tight">
-        <span className="block truncate font-bold">{song.artist}</span>
-        <span className="block truncate text-mist">{song.title}</span>
+        <span className="block truncate font-bold">{heading}</span>
+        <span className="block truncate text-mist">{detail}</span>
       </span>
     </div>
   );

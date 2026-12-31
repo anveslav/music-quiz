@@ -14,6 +14,10 @@ npm test         # needs Node 22.18 or newer
 
 The snowflake button next to the logo turns it on and off, and the browser remembers the choice. To make it off by default, set `ON_BY_DEFAULT` to `false` in `src/festive/useFestive.ts`.
 
+## Surprises
+
+Every new game hides 6 surprises: 2 hints, 2 double points and 1 Grinch under random songs, and 1 blitz that is always under New Year Cinema, song 1 (`BLITZ_PLACE`). The place, counts and rules are at the top of `src/lib/surprises.ts`. Blitz songs come from `src/data/blitz.json`, same fields as below but without categories.
+
 ## Songs
 
 Songs live in `src/data/songs.json`:

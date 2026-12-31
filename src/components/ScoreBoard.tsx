@@ -6,6 +6,8 @@ import { TEAM_BG, TEAM_TEXT } from './theme';
 interface ScoreBoardProps {
   names: [string, string];
   scores: [number, number];
+  /** Unused hints. */
+  hints: [number, number];
   currentTeam: TeamIndex;
   onSwitchTeam: () => void;
   festive: boolean;
@@ -17,6 +19,7 @@ interface ScoreBoardProps {
 export function ScoreBoard({
   names,
   scores,
+  hints,
   currentTeam,
   onSwitchTeam,
   festive,
@@ -40,6 +43,7 @@ export function ScoreBoard({
           </div>
           <div className={active ? 'font-medium' : 'text-mist'}>
             {active ? 'Your turn' : 'Waiting'}
+            {hints[team] > 0 && `, 💡 ${hints[team]} ${hints[team] === 1 ? 'hint' : 'hints'}`}
           </div>
         </div>
         <div className="font-display text-5xl font-extrabold tabular-nums">{scores[team]}</div>

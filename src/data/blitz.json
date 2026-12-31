@@ -1,0 +1,234 @@
+{
+  "songs": [
+    {
+      "title": "Blinding Lights",
+      "artist": "The Weeknd",
+      "youtubeUrl": "https://www.youtube.com/embed/4NRXx6U8ABQ?start=90"
+    },
+    {
+      "title": "As It Was",
+      "artist": "Harry Styles",
+      "youtubeUrl": "https://www.youtube.com/embed/H5v3kku4y6Q?start=90"
+    },
+    {
+      "title": "Flowers",
+      "artist": "Miley Cyrus",
+      "youtubeUrl": "https://www.youtube.com/embed/G7KNmW9a75Y?start=90"
+    },
+    {
+      "title": "Levitating",
+      "artist": "Dua Lipa",
+      "youtubeUrl": "https://www.youtube.com/embed/TUVcZfQe-Kw?start=90"
+    },
+    {
+      "title": "Good 4 U",
+      "artist": "Olivia Rodrigo",
+      "youtubeUrl": "https://www.youtube.com/embed/gNi_6U5Pm_o?start=90"
+    },
+    {
+      "title": "Bohemian Rhapsody",
+      "artist": "Queen",
+      "youtubeUrl": "https://www.youtube.com/embed/fJ9rUzIMcZQ?start=90"
+    },
+    {
+      "title": "Sweet Child O' Mine",
+      "artist": "Guns N' Roses",
+      "youtubeUrl": "https://www.youtube.com/embed/1w7OgIMMRc4?start=90"
+    },
+    {
+      "title": "Hotel California",
+      "artist": "Eagles",
+      "youtubeUrl": "https://www.youtube.com/embed/09839DpTctU?start=90"
+    },
+    {
+      "title": "Thunderstruck",
+      "artist": "AC/DC",
+      "youtubeUrl": "https://www.youtube.com/embed/v2AC41dglnM?start=90"
+    },
+    {
+      "title": "Smells Like Teen Spirit",
+      "artist": "Nirvana",
+      "youtubeUrl": "https://www.youtube.com/embed/hTWKbfoikeg?start=90"
+    },
+    {
+      "title": "We Will Rock You",
+      "artist": "Queen",
+      "youtubeUrl": "https://www.youtube.com/embed/-tJYN-eG1zk?start=90"
+    },
+    {
+      "title": "Back in Black",
+      "artist": "AC/DC",
+      "youtubeUrl": "https://www.youtube.com/embed/pAgnJDJN4VA?start=90"
+    },
+    {
+      "title": "God's Plan",
+      "artist": "Drake",
+      "youtubeUrl": "https://www.youtube.com/embed/xpVfcZ0ZcFM?start=90"
+    },
+    {
+      "title": "HUMBLE.",
+      "artist": "Kendrick Lamar",
+      "youtubeUrl": "https://www.youtube.com/embed/tvTRZJ-4EyI?start=90"
+    },
+    {
+      "title": "Lose Yourself",
+      "artist": "Eminem",
+      "youtubeUrl": "https://www.youtube.com/embed/_Yhyp-_hX2s?start=90"
+    },
+    {
+      "title": "Old Town Road",
+      "artist": "Lil Nas X",
+      "youtubeUrl": "https://www.youtube.com/embed/w2Ov5jzm3j8?start=90"
+    },
+    {
+      "title": "Sunflower",
+      "artist": "Post Malone",
+      "youtubeUrl": "https://www.youtube.com/embed/ApXoWvfEYVU?start=90"
+    },
+    {
+      "title": "Rockstar",
+      "artist": "Post Malone",
+      "youtubeUrl": "https://www.youtube.com/embed/UceaB4D0jpo?start=90"
+    },
+    {
+      "title": "Without Me",
+      "artist": "Eminem",
+      "youtubeUrl": "https://www.youtube.com/embed/YVkUvmDQ3HY?start=90"
+    },
+    {
+      "title": "Levels",
+      "artist": "Avicii",
+      "youtubeUrl": "https://www.youtube.com/embed/_ovdm2yX4MA?start=90"
+    },
+    {
+      "title": "Titanium",
+      "artist": "David Guetta ft. Sia",
+      "youtubeUrl": "https://www.youtube.com/embed/JRfuAukYTKg?start=90"
+    },
+    {
+      "title": "Animals",
+      "artist": "Martin Garrix",
+      "youtubeUrl": "https://www.youtube.com/embed/gCYcHz2k5x0?start=90"
+    },
+    {
+      "title": "Wake Me Up",
+      "artist": "Avicii",
+      "youtubeUrl": "https://www.youtube.com/embed/IcrbM1l_BoI?start=90"
+    },
+    {
+      "title": "Closer",
+      "artist": "The Chainsmokers",
+      "youtubeUrl": "https://www.youtube.com/embed/PT2_F-1esPk?start=90"
+    },
+    {
+      "title": "Lean On",
+      "artist": "Major Lazer",
+      "youtubeUrl": "https://www.youtube.com/embed/YqeW9_5kURI?start=90"
+    },
+    {
+      "title": "Dancing Queen",
+      "artist": "ABBA",
+      "youtubeUrl": "https://www.youtube.com/embed/xFrGuyw1V8s?start=90"
+    },
+    {
+      "title": "Мама Люба",
+      "artist": "SEREBRO",
+      "youtubeUrl": "https://www.youtube.com/embed/UGXOlNt9-mU?start=60"
+    },
+    {
+      "title": "Навернопотомучто",
+      "artist": "Время и Стекло",
+      "youtubeUrl": "https://www.youtube.com/embed/5Q-qzjM3PWc?start=60"
+    },
+    {
+      "title": "Розовое вино",
+      "artist": "Элджей & Feduk",
+      "youtubeUrl": "https://www.youtube.com/embed/S9oXj3a4gZ4?start=60"
+    },
+    {
+      "title": "Прованс",
+      "artist": "Ёлка",
+      "youtubeUrl": "https://www.youtube.com/embed/U0vduC21YwI?start=60"
+    },
+    {
+      "title": "Skibidi",
+      "artist": "Little Big",
+      "youtubeUrl": "https://www.youtube.com/embed/mDFBTdToRmw?start=60"
+    },
+    {
+      "title": "Каждый раз",
+      "artist": "Монеточка",
+      "youtubeUrl": "https://www.youtube.com/embed/qyrDASgwAI8?start=60"
+    },
+    {
+      "title": "Туманы",
+      "artist": "Макс Барских",
+      "youtubeUrl": "https://www.youtube.com/embed/QCnqGF--GQ0?start=60"
+    },
+    {
+      "title": "Маршрутка",
+      "artist": "IOWA",
+      "youtubeUrl": "https://www.youtube.com/embed/_TazBWWgOeQ?start=60"
+    },
+    {
+      "title": "Неделимы",
+      "artist": "Artik & Asti",
+      "youtubeUrl": "https://www.youtube.com/embed/St9BslKyfgE?start=60"
+    },
+    {
+      "title": "Самая Самая",
+      "artist": "Егор Крид",
+      "youtubeUrl": "https://www.youtube.com/embed/bFHak21e230?start=60"
+    },
+    {
+      "title": "Выше",
+      "artist": "Нюша",
+      "youtubeUrl": "https://www.youtube.com/embed/bxf8kR8QS7s?start=60"
+    },
+    {
+      "title": "Комета",
+      "artist": "JONY",
+      "youtubeUrl": "https://www.youtube.com/embed/yM1QjdoLmxQ?start=60"
+    },
+    {
+      "title": "Чумачечая весна",
+      "artist": "Потап и Настя",
+      "youtubeUrl": "https://www.youtube.com/embed/rODj0knXcjQ?start=60"
+    },
+    {
+      "title": "Плачу на техно",
+      "artist": "Cream Soda & Хлеб",
+      "youtubeUrl": "https://www.youtube.com/embed/L1Snj1Pt-Hs?start=60"
+    },
+    {
+      "title": "Life",
+      "artist": "Zivert",
+      "youtubeUrl": "https://www.youtube.com/embed/9LtaOKsbhBk?start=60"
+    },
+    {
+      "title": "Детство",
+      "artist": "Rauf & Faik",
+      "youtubeUrl": "https://www.youtube.com/embed/xWDI9JVlwjg?start=60"
+    },
+    {
+      "title": "Мало половин",
+      "artist": "Ольга Бузова",
+      "youtubeUrl": "https://www.youtube.com/embed/Ro6GHxFj8uk?start=60"
+    },
+    {
+      "title": "Держи",
+      "artist": "Дима Билан",
+      "youtubeUrl": "https://www.youtube.com/embed/j_LrXZbOAWQ?start=60"
+    },
+    {
+      "title": "Ты так красива",
+      "artist": "Quest Pistols",
+      "youtubeUrl": "https://www.youtube.com/embed/fPUR9TFt7_M?start=60"
+    },
+    {
+      "title": "Зацепила",
+      "artist": "Артур Пирожков",
+      "youtubeUrl": "https://www.youtube.com/embed/ewyxEWrIErM?start=60"
+    }
+  ]
+}
